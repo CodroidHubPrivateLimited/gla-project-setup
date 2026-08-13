@@ -1,21 +1,21 @@
-import React from 'react'
+import { useState } from 'react'
 import './App.css'
-import RegistrationPage from './Pages/Registration Page/registrationPage'
 import LoginPage from './Pages/Login Page/loginPage'
-import AdminDashboard from './Pages/Admin Page/admin'
+import ChatPage from './Pages/ChatPage'
+import { SocketProvider } from './context/SocketContext'
 
 
 function App() {
- 
+  const [token, setToken] = useState(() => localStorage.getItem('Token'))
 
-  return (
-    <>
-    {/* <RegistrationPage />       */}
-    <LoginPage />
+  function handleLogout() {
+    localStorage.removeItem('Token')
+    setToken(null)
+  }
 
-    <AdminDashboard />
-    </>
-  )
+  if (!token) return <LoginPage onLogin={setToken} />
+
+  return <SocketProvider key={token} token={token}><ChatPage token={token} onLogout={handleLogout} /></SocketProvider>
 }
 
 export default App

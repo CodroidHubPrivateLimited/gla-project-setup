@@ -2,6 +2,7 @@ const User= require("../../../Models/UserSchema/user")
 const bcrypt= require("bcrypt")
 const { response } = require("express")
 const jwt= require("jsonwebtoken")
+const { JWT_SECRET } = require("../../../../config/auth")
 
 const loginController=async(req,res)=>{
 try {
@@ -20,8 +21,7 @@ try {
     }
 
 
-    const secretKey="Dikshant16121999Chakrayat@123"
-    const token= await jwt.sign({id:existingUser._id,email:existingUser.email, role:existingUser.role}, secretKey)
+    const token= await jwt.sign({id:existingUser._id,email:existingUser.email, role:existingUser.role}, JWT_SECRET)
 
     res.json({
         message:"Loged in Sucessfully",
