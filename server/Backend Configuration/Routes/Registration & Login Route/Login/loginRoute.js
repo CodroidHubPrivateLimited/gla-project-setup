@@ -1,12 +1,11 @@
 const express = require("express");
 
 const {
-  loginUser,
+    loginUser
 } = require("../../../Controllers/Registration and Login Controller/Login/loginController");
 
 const router = express.Router();
 
-// POST /api/auth/login
-router.post("/", loginUser);
+router.post("/loginRoute/api", loginUser);
 
 module.exports = router;

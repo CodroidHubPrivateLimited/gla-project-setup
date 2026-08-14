@@ -6,6 +6,7 @@ const {
 
 const router = express.Router();
 
-router.post("/", registerUser);
+// POST /api/registration/api
+router.post("/registration/api", registerUser);
 
 module.exports = router;

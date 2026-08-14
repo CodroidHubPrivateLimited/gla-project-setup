@@ -21,7 +21,10 @@ const verifyToken = (req, res, next) => {
         req.user = decoded;
 
         next();
+
     } catch (error) {
+        console.error("Authentication error:", error.message);
+
         return res.status(401).json({
             message: "Token is invalid or expired"
         });
@@ -29,4 +32,3 @@ const verifyToken = (req, res, next) => {
 };
 
 module.exports = verifyToken;
-module.exports.protect = verifyToken;

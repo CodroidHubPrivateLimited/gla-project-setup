@@ -1,59 +1,86 @@
 require("dotenv").config();
-
 const express = require("express");
 const http = require("http");
-const cors = require("cors");
 const { Server } = require("socket.io");
 
 const app = express();
 const server = http.createServer(app);
 
-// YOUR EXISTING DATABASE
-const connectDB = require("YOUR_EXISTING_DB_PATH");
+const connectDB = require("./Backend Configuration/Configuration Folders/DB Configuration/dbConfig");
 
-// YOUR EXISTING AUTH ROUTES
-const RegistrationApi = require("YOUR_EXISTING_REGISTER_PATH");
-const getUsers = require("YOUR_EXISTING_GET_USERS_PATH");
-const deleteUsers = require("YOUR_EXISTING_DELETE_USERS_PATH");
-const updatedRoute = require("YOUR_EXISTING_UPDATE_PATH");
-const LoginRoute = require("YOUR_EXISTING_LOGIN_PATH");
+const cors = require("cors");
 
-// CHAT
+// Existing Auth Routes
+const RegistrationApi = require("./Backend Configuration/Routes/Registration & Login Route/Register/register");
+const getUsers = require("./Backend Configuration/Routes/Get All User Route/getUser");
+const deleteUsers = require("./Backend Configuration/Routes/User Data Deleted/userDataDelete");
+const updatedUser = require("./Backend Configuration/Routes/User Updation Route/userUpdateRoute");
+const LoginRoute = require("./Backend Configuration/Routes/Registration & Login Route/Login/loginRoute");
+
+// Chat
 const chatRoutes = require("./routes/chatRoutes");
-const chatSocket = require("./sockets/chatSocket");
+const initializeChatSocket = require("./sockets/chatSocket");
 
-const corsOptions = {
-    // keep your existing CORS configuration
-};
+// =========================
+// Middleware
+// =========================
 
-app.use(cors(corsOptions));
 app.use(express.json());
 
+const clientOrigin = process.env.CLIENT_URL || "http://localhost:5173";
+
+app.use(
+    cors({
+        origin: clientOrigin,
+        credentials: true
+    })
+);
+
+// =========================
 // Database
+// =========================
+
 connectDB();
 
-// YOUR EXISTING ROUTES
-app.use(/* existing register route */);
-app.use(/* existing users route */);
-app.use(/* existing delete route */);
-app.use(/* existing update route */);
-app.use(/* existing login route */);
+// =========================
+// Existing Auth APIs
+// =========================
 
-// CHAT ROUTES
-app.use("/api/chat", chatRoutes);
+app.use("/api", RegistrationApi);
+app.use("/api", getUsers);
+app.use("/api", deleteUsers);
+app.use("/api", updatedUser);
+app.use("/api", LoginRoute);
 
+// =========================
+// Chat APIs
+// =========================
+
+app.use("/api", chatRoutes);
+
+// =========================
 // Socket.io
+// =========================
+
 const io = new Server(server, {
     cors: {
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin: clientOrigin,
+        methods: ["GET", "POST"],
         credentials: true
     }
 });
 
-chatSocket(io);
+app.set("io", io);
 
-const PORT = process.env.PORT || 5000;
+// Initialize chat socket
+initializeChatSocket(io);
 
-server.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+// =========================
+// Server
+// =========================
+
+const port = process.env.PORT || 4000;
+
+server.listen(port, () => {
+    console.log(`Your Server is running at port ${port}`);
 });
