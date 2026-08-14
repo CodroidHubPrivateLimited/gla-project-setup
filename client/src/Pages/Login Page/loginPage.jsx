@@ -1,11 +1,10 @@
-import React from "react"
 import LoginComponent from "../../Components/Login Component/loginComponent"
 
-function LoginPage(){
+function LoginPage({ onLogin }){
     
     return(
         <>
-        <LoginComponent />
+        <LoginComponent onLogin={onLogin} />
         </>
     )
 }

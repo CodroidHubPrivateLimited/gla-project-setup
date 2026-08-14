@@ -1,11 +1,10 @@
-const jwt= require("jsonwebtoken")
+const { verifyAuthToken } = require("../../../config/auth")
 
 const verifyToken=(req,res,next)=>{
  const authHeader=req.headers.authorization;
- console.log(authHeader)
- if(!authHeader){
-    res.json({
-        message:"Token is Missing/Token is invalid"
+ if(!authHeader || !authHeader.startsWith("Bearer ")){
+    return res.status(401).json({
+        message:"Token is missing or invalid"
     })
  }
  
@@ -16,18 +15,13 @@ const token= authHeader.split(" ")[1];
 
 
 try {
-
-    const secretKey="Dikshant16121999Chakrayat@123"
-    const decode= jwt.verify(token,secretKey)
-    console.log(decode)
+    const decode= verifyAuthToken(token)
 
     req.user= decode
-    next()
+    return next()
     
 } catch (error) {
-    console.log(error.message)
-    console.log(error)
-    res.json(error)
+    return res.status(401).json({ message: "Token is invalid or expired" })
 }
 
 
