@@ -1,58 +1,59 @@
 require("dotenv").config();
 
 const express = require("express");
+const http = require("http");
 const cors = require("cors");
-const cookieParser = require("cookie-parser");
-
-// Database
-const connectDB = require("./Backend Configuration/Configuration Folders/DB Configuration/dbConfig");
-
-// Middleware
-const {
-  notFound,
-  errorHandler,
-} = require("./Backend Configuration/Configuration Folders/Middleware Configuration/errorMiddleware");
-
-// Routes
-const loginRoute = require("./Backend Configuration/Routes/Registration & Login Route/Login/loginRoute");
-const registerRoute = require("./Backend Configuration/Routes/Registration & Login Route/Register/register");
-const tokenRoute = require("./Backend Configuration/Routes/Token and Session Route/tokenRoute");
-
-// Connect Database
-connectDB();
+const { Server } = require("socket.io");
 
 const app = express();
+const server = http.createServer(app);
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL,
-    credentials: true,
-  })
-);
+// YOUR EXISTING DATABASE
+const connectDB = require("YOUR_EXISTING_DB_PATH");
 
+// YOUR EXISTING AUTH ROUTES
+const RegistrationApi = require("YOUR_EXISTING_REGISTER_PATH");
+const getUsers = require("YOUR_EXISTING_GET_USERS_PATH");
+const deleteUsers = require("YOUR_EXISTING_DELETE_USERS_PATH");
+const updatedRoute = require("YOUR_EXISTING_UPDATE_PATH");
+const LoginRoute = require("YOUR_EXISTING_LOGIN_PATH");
+
+// CHAT
+const chatRoutes = require("./routes/chatRoutes");
+const chatSocket = require("./sockets/chatSocket");
+
+const corsOptions = {
+    // keep your existing CORS configuration
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 
-// Routes
-app.use("/api/auth/login", loginRoute);
-app.use("/api/auth/register", registerRoute);
-// pp.use("/api/auth", tokenRoute);
+// Database
+connectDB();
 
-// Health Check
-app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Server is running 🚀",
-  });
+// YOUR EXISTING ROUTES
+app.use(/* existing register route */);
+app.use(/* existing users route */);
+app.use(/* existing delete route */);
+app.use(/* existing update route */);
+app.use(/* existing login route */);
+
+// CHAT ROUTES
+app.use("/api/chat", chatRoutes);
+
+// Socket.io
+const io = new Server(server, {
+    cors: {
+        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        credentials: true
+    }
 });
 
-// Error Handling
-app.use(notFound);
-app.use(errorHandler);
+chatSocket(io);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });

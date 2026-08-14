@@ -1,6 +1,6 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import axios from "axios"
-function LoginComponent(){
+function LoginComponent({ onLogin }){
     const [user,setUser]=useState({
         email:"",
         password:""
@@ -14,7 +14,7 @@ function LoginComponent(){
     }
 
 
-    async function handleSubmit(e,res,req){
+    async function handleSubmit(e){
         e.preventDefault()
 
         try {
@@ -32,6 +32,7 @@ function LoginComponent(){
                 "Token",
                 token
             )
+            onLogin(token)
 
             
         } catch (error) {
@@ -49,7 +50,7 @@ function LoginComponent(){
             <form onSubmit={handleSubmit}>
                 <input placeholder="Enter Your Email" type="text" name="email" value={user.email} onChange={handleChange}/>
                 <br />
-                <input placeholder="Enter Your Password" type="text" name="password" value={user.password} onChange={handleChange}/>
+                <input placeholder="Enter Your Password" type="password" name="password" value={user.password} onChange={handleChange}/>
                 <br />
                 <button type="submit">Login</button>
             </form>

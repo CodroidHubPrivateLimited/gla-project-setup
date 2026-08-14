@@ -9,11 +9,9 @@ const refreshCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'strict',
-  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
-// @route POST /api/auth/login
-// @access Public
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -24,7 +22,6 @@ const loginUser = async (req, res) => {
       });
     }
 
-    // Password field is hidden by default (select: false)
     const user = await User.findOne({ email }).select('+password');
 
     if (!user || !(await user.comparePassword(password))) {

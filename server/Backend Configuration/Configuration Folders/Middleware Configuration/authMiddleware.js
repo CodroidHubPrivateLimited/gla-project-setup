@@ -1,22 +1,32 @@
-const jwt = require('jsonwebtoken');
+const jwt = require("jsonwebtoken");
 
-// Protected routes ke liye — Authorization header me "Bearer <token>" check karta hai
-const protect = (req, res, next) => {
-  try {
-    const authHeader = req.headers.authorization;
+const verifyToken = (req, res, next) => {
+    try {
+        const authHeader = req.headers.authorization;
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ message: 'Access token nahi mila, login karo' });
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+            return res.status(401).json({
+                message: "Token is missing or invalid"
+            });
+        }
+
+        const token = authHeader.split(" ")[1];
+
+        const secret =
+            process.env.JWT_ACCESS_SECRET ||
+            process.env.JWT_SECRET;
+
+        const decoded = jwt.verify(token, secret);
+
+        req.user = decoded;
+
+        next();
+    } catch (error) {
+        return res.status(401).json({
+            message: "Token is invalid or expired"
+        });
     }
-
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
-
-    req.user = { id: decoded.id, role: decoded.role };
-    next();
-  } catch (error) {
-    return res.status(401).json({ message: 'Access token expired ya invalid hai' });
-  }
 };
 
-module.exports = { protect };
+module.exports = verifyToken;
+module.exports.protect = verifyToken;

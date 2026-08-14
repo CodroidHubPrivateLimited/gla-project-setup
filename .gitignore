@@ -1,14 +1,9 @@
-# Dependencies
 node_modules/
-
-# Environment
+dist/
 .env
 .env.*
 !.env.example
-
-# Logs
+coverage/
 *.log
-
-# IDE
 .vscode/
 .idea/
