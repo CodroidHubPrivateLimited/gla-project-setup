@@ -27,6 +27,10 @@ const initializeChatSocket = require("./sockets/chatSocket");
 
 app.use(express.json());
 
+app.get("/", (req, res) => {
+    res.send("Skill Exchange Server is Running 🚀");
+});
+
 const clientOrigin = process.env.CLIENT_URL || "http://localhost:5173";
 
 app.use(
