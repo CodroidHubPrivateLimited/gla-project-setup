@@ -46,3 +46,7 @@ export async function sendMessage(conversationId, content) {
 
   return response.data.message;
 }
+export async function fetchUsers() {
+  const response = await api.get("/getData");
+  return response.data.data;
+}
