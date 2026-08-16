@@ -3,7 +3,6 @@ import axios from "axios";
 import styles from "./registrationComponent.module.css";
 
 function Register({ onBackToLogin, onRegistered }) {
-
     const [user, setUser] = useState({
         name: "",
         email: "",
@@ -37,7 +36,7 @@ function Register({ onBackToLogin, onRegistered }) {
             setLoading(true);
 
             const response = await axios.post(
-                "http://localhost:5000/api/registration/api",
+                `${import.meta.env.VITE_API_URL}/registration/api`,
                 user,
                 {
                     withCredentials: true
@@ -58,7 +57,6 @@ function Register({ onBackToLogin, onRegistered }) {
             onRegistered();
 
         } catch (error) {
-
             console.error("Registration Error:", error);
 
             alert(

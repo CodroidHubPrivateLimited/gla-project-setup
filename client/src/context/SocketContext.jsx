@@ -3,57 +3,64 @@ import { io } from "socket.io-client";
 import SocketContext from "./socketContextValue";
 
 export function SocketProvider({ token, children }) {
-  const [socket, setSocket] = useState(null);
-  const [connected, setConnected] = useState(false);
+    const [socket, setSocket] = useState(null);
+    const [connected, setConnected] = useState(false);
 
-  useEffect(() => {
-    if (!token) return undefined;
+    useEffect(() => {
+        if (!token) return undefined;
 
-    const instance = io("http://localhost:5000", {
-      auth: {
-        token: token,
-      },
-    });
+        const instance = io(
+            import.meta.env.VITE_SOCKET_URL ||
+            "http://localhost:5000",
+            {
+                auth: {
+                    token: token
+                }
+            }
+        );
 
-    const handleConnect = () => {
-      console.log("Socket connected:", instance.id);
-      setSocket(instance);
-      setConnected(true);
-    };
+        const handleConnect = () => {
+            console.log("Socket connected:", instance.id);
+            setSocket(instance);
+            setConnected(true);
+        };
 
-    const handleDisconnect = (reason) => {
-      console.log("Socket disconnected:", reason);
-      setSocket(null);
-      setConnected(false);
-    };
+        const handleDisconnect = (reason) => {
+            console.log("Socket disconnected:", reason);
+            setSocket(null);
+            setConnected(false);
+        };
 
-    const handleConnectError = (error) => {
-      console.error("Socket connection error:", error.message);
-    };
+        const handleConnectError = (error) => {
+            console.error(
+                "Socket connection error:",
+                error.message
+            );
+        };
 
-    instance.on("connect", handleConnect);
-    instance.on("disconnect", handleDisconnect);
-    instance.on("connect_error", handleConnectError);
+        instance.on("connect", handleConnect);
+        instance.on("disconnect", handleDisconnect);
+        instance.on("connect_error", handleConnectError);
 
-    return () => {
-      instance.off("connect", handleConnect);
-      instance.off("disconnect", handleDisconnect);
-      instance.off("connect_error", handleConnectError);
-      instance.disconnect();
-    };
-  }, [token]);
+        return () => {
+            instance.off("connect", handleConnect);
+            instance.off("disconnect", handleDisconnect);
+            instance.off("connect_error", handleConnectError);
+            instance.disconnect();
+        };
+    }, [token]);
 
-  const value = useMemo(
-    () => ({
-      socket,
-      connected,
-    }),
-    [socket, connected]
-  );
+    const value = useMemo(
+        () => ({
+            socket,
+            connected
+        }),
+        [socket, connected]
+    );
 
-  return (
-    <SocketContext.Provider value={value}>
-      {children}
-    </SocketContext.Provider>
-  );
+    return (
+        <SocketContext.Provider value={value}>
+            {children}
+        </SocketContext.Provider>
+    );
 }
