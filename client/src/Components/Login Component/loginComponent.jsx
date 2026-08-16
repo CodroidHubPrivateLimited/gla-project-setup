@@ -36,7 +36,7 @@ function LoginComponent({ onLogin, onCreateAccount }) {
             setError("");
 
             const response = await axios.post(
-                "http://localhost:5000/api/loginRoute/api",
+                `${import.meta.env.VITE_API_URL}/loginRoute/api`,
                 user,
                 {
                     withCredentials: true

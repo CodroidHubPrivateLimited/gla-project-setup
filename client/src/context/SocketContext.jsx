@@ -11,7 +11,7 @@ export function SocketProvider({ token, children }) {
 
         const instance = io(
             import.meta.env.VITE_SOCKET_URL ||
-            "http://localhost:5000",
+            "io(import.meta.env.VITE_SOCKET_URL)",
             {
                 auth: {
                     token: token
