@@ -4,6 +4,9 @@ const deletedUser= async(req,res)=>{
 
 try {
         const {id}=req.params;
+        if (String(req.user.id) !== String(id)) {
+            return res.status(403).json({ success:false, message:"You can only delete your own account" });
+        }
     await User.findByIdAndDelete(id)
     res.json({
     success:true,

@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import styles from "./registrationComponent.module.css";
 
-function Register({ onBackToLogin, onRegistered }) {
+function Register({ onBackHome, onBackToLogin, onRegistered }) {
     const [user, setUser] = useState({
         name: "",
         email: "",
@@ -77,9 +77,9 @@ function Register({ onBackToLogin, onRegistered }) {
                 <button
                     type="button"
                     className={styles.backButton}
-                    onClick={onBackToLogin}
+                    onClick={onBackHome}
                 >
-                    ← Back to login
+                    ← Back to home
                 </button>
 
                 <div className={styles.logo}>
