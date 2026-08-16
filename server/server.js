@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 const server = http.createServer(app);
@@ -20,6 +21,7 @@ const LoginRoute = require("./Backend Configuration/Routes/Registration & Login 
 // Chat
 const chatRoutes = require("./routes/chatRoutes");
 const initializeChatSocket = require("./sockets/chatSocket");
+app.use("/api", profileRoutes);
 
 // =========================
 // Middleware
