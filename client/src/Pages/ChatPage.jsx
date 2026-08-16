@@ -38,7 +38,7 @@ function addUniqueMessage(messages, incomingMessage) {
   return [...messages, incomingMessage]
 }
 
-export default function ChatPage({ token, onLogout }) {
+export default function ChatPage({ token, onLogout, onProfile }) {
   const currentUserId = useMemo(
     () => getUserId(token),
     [token]
@@ -557,27 +557,37 @@ export default function ChatPage({ token, onLogout }) {
 
         <div className="chat-account-actions">
 
-          <span
-            className={`connection-status${
-              connected
-                ? " is-online"
-                : ""
-            }`}
-          >
-            {connected
-              ? "Live"
-              : "Reconnecting"}
-          </span>
+  <span
+    className={`connection-status${
+      connected
+        ? " is-online"
+        : ""
+    }`}
+  >
+    {connected
+      ? "Live"
+      : "Reconnecting"}
+  </span>
 
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={onLogout}
-          >
-            Log out
-          </button>
 
-        </div>
+  <button
+    type="button"
+    className="secondary-button"
+    onClick={onProfile}
+  >
+    Profile
+  </button>
+
+
+  <button
+    type="button"
+    className="secondary-button"
+    onClick={onLogout}
+  >
+    Log out
+  </button>
+
+</div>
 
       </header>
 

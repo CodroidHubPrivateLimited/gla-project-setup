@@ -1,18 +1,18 @@
-const express=require("express");
+const express = require("express");
 
-const verifyToken=require("../Backend Configuration/Configuration Folders/Middleware Configuration/authMiddleware");
+const verifyToken = require("../Backend Configuration/Configuration Folders/Middleware Configuration/authMiddleware");
 
 const {
     getMyProfile,
     updateProfile,
     getUserProfile
-}=require("../controllers/profileController");
+} = require("../controllers/profileController");
 
 
-const router=express.Router();
+const router = express.Router();
 
 
-
+// Get logged in user's profile
 router.get(
     "/profile/me",
     verifyToken,
@@ -20,6 +20,7 @@ router.get(
 );
 
 
+// Update logged in user's profile
 router.put(
     "/profile/update",
     verifyToken,
@@ -27,6 +28,7 @@ router.put(
 );
 
 
+// View other user's profile
 router.get(
     "/profile/:id",
     verifyToken,
@@ -34,5 +36,4 @@ router.get(
 );
 
 
-
-module.exports=router;
+module.exports = router;

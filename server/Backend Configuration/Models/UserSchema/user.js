@@ -80,6 +80,13 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+
+    // Stored after the completion form is successfully saved. This keeps the
+    // completion state stable across future login sessions.
+    profileCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,
