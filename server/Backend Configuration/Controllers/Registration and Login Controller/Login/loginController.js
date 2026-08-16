@@ -1,4 +1,4 @@
-const User = require('../../../Models/UserSchema/User');
+const User = require("../../../Models/UserSchema/user");
 
 const {
   generateAccessToken,
