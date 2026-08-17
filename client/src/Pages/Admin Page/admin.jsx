@@ -1,37 +1,39 @@
-import React,{useEffect, useState} from "react"
-import axios from "axios"
-function AdminDashboard(){
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
+function AdminDashboard() {
 
-    const [user,setUser]=useState([])
+    const [user, setUser] = useState([]);
 
-    const token=localStorage.getItem("Token")
-     async function adminUser(){
-    try {
-      const response= await axios.get("http://localhost:4000/api/getData/admin/api",
-        {
-            headers:{
-                Authorization:`Bearer ${token}`
-            }
+    const token = localStorage.getItem("Token");
+
+    async function adminUser() {
+        try {
+            const response = await axios.get(
+                `${import.meta.env.VITE_API_URL}/getData/admin/api`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setUser(response.data.data);
+
+        } catch (error) {
+            console.log(error);
         }
-      )
-      
-      setUser(response.data.data)
-    } catch (error) {
-      console.log(error)
     }
-  }
 
-  useEffect(()=>{
-    adminUser()
-  },[])
+    useEffect(() => {
+        adminUser();
+    }, []);
 
-
-    
-    return(
+    return (
         <>
-        <h1>This Admin DAshboard</h1>
+            <h1>This Admin Dashboard</h1>
         </>
-    )
+    );
 }
-export default  AdminDashboard
+
+export default AdminDashboard;

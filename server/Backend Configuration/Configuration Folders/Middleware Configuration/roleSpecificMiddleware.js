@@ -1,12 +1,16 @@
-const authorize=(...roles)=>{
-    return(req,res,next)=>{
-        console.log("Allowed Role: ", roles )
-        console.log("Logged in Role:", req.user.role)
-        if(!roles.includes(req.user.role)){
-            return res.json({message:"Access Denined"})
-        }
-        next()
-    }
-}
+// Usage:
+// router.post('/xyz', verifyToken, authorize('mentor', 'admin'), handler)
 
-module.exports=authorize
+const authorize = (...allowedRoles) => {
+    return (req, res, next) => {
+        if (!req.user || !allowedRoles.includes(req.user.role)) {
+            return res.status(403).json({
+                message: "Is action ke liye permission nahi hai"
+            });
+        }
+
+        next();
+    };
+};
+
+module.exports = authorize;
