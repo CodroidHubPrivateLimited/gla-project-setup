@@ -1,12 +1,12 @@
-import React from "react"
-import LoginComponent from "../../Components/Login Component/loginComponent"
+import LoginComponent from "../../Components/Login Component/loginComponent";
 
-function LoginPage(){
-    
-    return(
-        <>
-        <LoginComponent />
-        </>
-    )
+function LoginPage({ onLogin, onCreateAccount }) {
+    return (
+        <LoginComponent
+            onLogin={onLogin}
+            onCreateAccount={onCreateAccount}
+        />
+    );
 }
-export default LoginPage
+
+export default LoginPage;
