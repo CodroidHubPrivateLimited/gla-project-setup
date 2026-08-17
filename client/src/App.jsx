@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next"
 import { useEffect, useState } from "react";
 import "./App.css";
 import LoginPage from "./Pages/Login Page/loginPage";
