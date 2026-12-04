@@ -1,81 +1,78 @@
-import React, { useState } from "react";
-import axios from "axios";
-function UpdateRegisterCard({user,onClose,id}){
-    // console.log("Id is reached inside my popup: ",)
-const [formData,setFormData]=useState({
-    name:"",
-    email:""
-})
+import { useState } from "react"
+import api, { getErrorMessage } from "../../../utils/api"
+import styles from "../../../Styles/page.module.css"
 
-function handleChange(e){
-    setFormData({
-        ...formData,
-        [e.target.name]:e.target.value
+function UpdateRegisterCard({ user, onClose, onSaved }) {
+    const [formData, setFormData] = useState({
+        name: user?.name || "",
+        email: user?.email || "",
+        role: user?.role || "staff",
+        isActive: user?.isActive !== false
     })
-}
+    const [error, setError] = useState("")
+    const [saving, setSaving] = useState(false)
 
+    function handleChange(e) {
+        const val = e.target.name === "isActive" ? e.target.value === "true" : e.target.value
+        setFormData({
+            ...formData,
+            [e.target.name]: val
+        })
+    }
 
-async function handleUpdate(e){
-    e.preventDefault();
-try {
- 
-    console.log("userId")
-    const response= await axios.put(`http://localhost:4000/api/user/update/${id._id}`,formData)
-    alert("Data has been sucessfully UPDATED")
-    setUser[{
-        name:"",
-        email:"",
-        password:""
-    }]
+    async function handleUpdate(e) {
+        e.preventDefault()
+        setError("")
+        setSaving(true)
+        try {
+            await api.put(`/user/update/${user._id}`, formData)
+            onSaved()
+        } catch (err) {
+            setError(getErrorMessage(err, "Unable to update staff member"))
+        } finally {
+            setSaving(false)
+        }
+    }
 
-    
- 
+    return (
+        <div className={styles.modalOverlay}>
+            <form className={styles.modalBox} onSubmit={handleUpdate}>
+                <h3 className={styles.modalTitle}>Update Staff Member</h3>
 
-} catch (error) {
-    console.log(error)
-    // alert("Email Already Exists")
-}
-}
+                <div className={styles.formRow}>
+                    <label>Name</label>
+                    <input onChange={handleChange} type="text" name="name" placeholder="Update Name" value={formData.name} required />
+                </div>
 
+                <div className={styles.formRow}>
+                    <label>Email</label>
+                    <input onChange={handleChange} type="email" name="email" placeholder="Update Email" value={formData.email} required />
+                </div>
 
-return(
-    <>
-    <div style={{
-        position:"fixed",
-        inset:0,
-        background:"rgba(0,0,0,.5)",
-        display:"flex",
-        justifyContent:"center",
-        alignItems:"center"
-    }}>
+                <div className={styles.formRow}>
+                    <label>Role</label>
+                    <select onChange={handleChange} name="role" value={formData.role}>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
 
-        <div style={{
-            width:"400px",
-            background:"white",
-            padding:"24px"
+                <div className={styles.formRow}>
+                    <label>Account Status</label>
+                    <select onChange={handleChange} name="isActive" value={formData.isActive ? "true" : "false"}>
+                        <option value="true">Active (Access Allowed)</option>
+                        <option value="false">Deactivated (Access Denied)</option>
+                    </select>
+                </div>
 
-        }}>
-        <h1>User Updation Form</h1>
+                {error && <p className={styles.errorText}>{error}</p>}
 
-            <input onChange={handleChange} type="text" name="name" placeholder="Update Your Name" value={formData.name}/>
-        <br />
-        <br />
-
-
-        <input onChange={handleChange} type="text" name="email" placeholder="Update Your Email" value={formData.email} />
-        <br />
-        <br />
-<div style={{display:"flex",
-    justifyContent:"space-between"
-}}>
-            <button onClick={handleUpdate}>Update</button> 
-        <button onClick={onClose}>Close</button>
-</div>
-        
+                <div className={styles.modalActions}>
+                    <button type="button" className={styles.secondaryBtn} onClick={onClose}>Cancel</button>
+                    <button type="submit" className={styles.primaryBtn} disabled={saving}>{saving ? "Saving..." : "Save Changes"}</button>
+                </div>
+            </form>
         </div>
-        
-    </div>
-    </>
-)
+    )
 }
 export default UpdateRegisterCard;
